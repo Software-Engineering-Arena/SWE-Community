@@ -30,8 +30,5 @@ jobs:
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: |
-          pip install huggingface_hub
-          python -m huggingface_hub.commands.huggingface_cli login --token ${HF_TOKEN} --add-to-git-credential
-          git remote add huggingface https://huggingface.co/spaces/SWE-Arena/SWE-Community
-          git fetch huggingface
+          git remote add huggingface https://zhiminy:${HF_TOKEN}@huggingface.co/spaces/SWE-Arena/SWE-Community
           git push huggingface main --force
